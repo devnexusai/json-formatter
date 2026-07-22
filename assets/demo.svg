@@ -1,0 +1,93 @@
+<svg width="760" height="430" viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated demo: format, validate and repair JSON">
+  <style>
+    text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; }
+    .lbl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; font-weight: 700; fill: #94A3B8; letter-spacing: .4px; }
+    .k { fill: #7DD3FC; } .s { fill: #86EFAC; } .n { fill: #FCA5A5; } .p { fill: #E2E8F0; }
+    .d { fill: #64748B; } .g { fill: #475569; } .err { fill: #F87171; }
+    .scene { opacity: 0; animation: fade 16s infinite; }
+    .s2 { animation-delay: -12s; } .s3 { animation-delay: -8s; } .s4 { animation-delay: -4s; }
+    @keyframes fade { 0% {opacity:0} 2% {opacity:1} 22% {opacity:1} 25% {opacity:0} 100% {opacity:0} }
+    .blink { animation: blink 1s steps(1) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .press { animation: press 16s infinite; transform-box: fill-box; transform-origin: center; }
+    @keyframes press { 0%,14% {transform: scale(1)} 16% {transform: scale(.94)} 18%,100% {transform: scale(1)} }
+  </style>
+
+  <!-- window -->
+  <rect width="760" height="430" rx="16" fill="#0F172A"/>
+  <rect width="760" height="38" rx="16" fill="#1E293B"/>
+  <rect y="24" width="760" height="14" fill="#1E293B"/>
+  <circle cx="24" cy="19" r="6" fill="#F87171"/>
+  <circle cx="44" cy="19" r="6" fill="#FBBF24"/>
+  <circle cx="64" cy="19" r="6" fill="#34D399"/>
+  <text x="380" y="24" text-anchor="middle" class="lbl" fill="#CBD5E1">@devnexus/json-formatter</text>
+
+  <!-- step dots (persistent) -->
+  <circle cx="332" cy="410" r="3.5" fill="#334155"/>
+  <circle cx="352" cy="410" r="3.5" fill="#334155"/>
+  <circle cx="372" cy="410" r="3.5" fill="#334155"/>
+  <circle cx="392" cy="410" r="3.5" fill="#334155"/>
+
+  <!-- ===================== SCENE 1: INPUT ===================== -->
+  <g class="scene s1">
+    <text x="34" y="78" class="lbl">STEP 1 · MESSY INPUT</text>
+    <text x="34" y="120"><tspan class="d">{</tspan><tspan class="k"> "b"</tspan><tspan class="p">:</tspan><tspan class="n"> 1</tspan><tspan class="p">,</tspan><tspan class="k"> "a"</tspan><tspan class="p">:</tspan><tspan class="d"> [</tspan><tspan class="n">2</tspan><tspan class="p">, </tspan><tspan class="n">3</tspan><tspan class="d">]</tspan><tspan class="p">,</tspan></text>
+    <text x="34" y="148"><tspan class="k">  "id"</tspan><tspan class="p">:</tspan><tspan class="s"> "42"</tspan><tspan class="p">,</tspan><tspan class="err"> ok</tspan><tspan class="p">: </tspan><tspan class="n">True</tspan><tspan class="err">,</tspan><tspan class="d"> }</tspan></text>
+    <rect x="34" y="163" width="8" height="18" fill="#7DD3FC" class="blink"/>
+
+    <!-- Format button -->
+    <g class="press">
+      <rect x="560" y="104" width="150" height="46" rx="12" fill="#6366F1"/>
+      <text x="635" y="133" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="700" fill="#fff">▶  Format</text>
+    </g>
+    <text x="560" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748B">click to prettify + sort</text>
+
+    <circle cx="332" cy="410" r="3.5" fill="#818CF8"/>
+  </g>
+
+  <!-- ===================== SCENE 2: FORMATTED OUTPUT ===================== -->
+  <g class="scene s2">
+    <text x="34" y="78" class="lbl">STEP 2 · format(input, &#123; indent: 2, sortKeys: true &#125;)</text>
+    <text x="34" y="116"><tspan class="d">{</tspan></text>
+    <text x="34" y="142"><tspan class="k">  "a"</tspan><tspan class="p">: </tspan><tspan class="d">[</tspan><tspan class="n">2</tspan><tspan class="p">, </tspan><tspan class="n">3</tspan><tspan class="d">]</tspan><tspan class="p">,</tspan></text>
+    <text x="34" y="168"><tspan class="k">  "b"</tspan><tspan class="p">: </tspan><tspan class="n">1</tspan><tspan class="p">,</tspan></text>
+    <text x="34" y="194"><tspan class="k">  "id"</tspan><tspan class="p">: </tspan><tspan class="s">"42"</tspan></text>
+    <text x="34" y="220"><tspan class="d">}</tspan></text>
+
+    <rect x="560" y="104" width="150" height="34" rx="17" fill="#065F46"/>
+    <text x="635" y="126" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#6EE7B7">✓ VALID JSON</text>
+    <text x="560" y="164" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748B">7 nodes · depth 2 · 44 B</text>
+
+    <circle cx="352" cy="410" r="3.5" fill="#818CF8"/>
+  </g>
+
+  <!-- ===================== SCENE 3: VALIDATION ERROR ===================== -->
+  <g class="scene s3">
+    <text x="34" y="78" class="lbl">STEP 3 · safeParse — rich, positioned error</text>
+    <text x="34" y="112"><tspan class="d">const</tspan><tspan class="p"> r = </tspan><tspan class="k">safeParse</tspan><tspan class="p">(</tspan><tspan class="s">'{ "items": [@] }'</tspan><tspan class="p">)</tspan></text>
+
+    <rect x="34" y="128" width="692" height="34" rx="9" fill="#450A0A"/>
+    <text x="48" y="150"><tspan class="err" font-weight="700">INVALID_LITERAL</tspan><tspan fill="#FECACA" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13">   Unexpected token "@"; expected a value — at 1:13</tspan></text>
+
+    <text x="48" y="196"><tspan class="g">  1 | </tspan><tspan class="d">&#123; </tspan><tspan class="k">"items"</tspan><tspan class="p">: </tspan><tspan class="d">[</tspan><tspan class="err">@</tspan><tspan class="d">] &#125;</tspan></text>
+    <text x="48" y="218"><tspan class="g">    | </tspan><tspan class="err">             ^</tspan></text>
+    <text x="48" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#FCD34D">💡 Quote bare words as strings — or call repair()</text>
+
+    <circle cx="372" cy="410" r="3.5" fill="#818CF8"/>
+  </g>
+
+  <!-- ===================== SCENE 4: REPAIR ===================== -->
+  <g class="scene s4">
+    <text x="34" y="78" class="lbl">STEP 4 · repair — fix almost-JSON automatically</text>
+    <text x="34" y="120"><tspan class="k">repair</tspan><tspan class="p">(</tspan><tspan class="s">"&#123;name:'Ada', ok:True, tags:['x' 'y',]"</tspan><tspan class="p">)</tspan></text>
+
+    <text x="34" y="168" class="d" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16">▼</text>
+
+    <text x="34" y="204"><tspan class="d">&#123;</tspan><tspan class="k">"name"</tspan><tspan class="p">:</tspan><tspan class="s">"Ada"</tspan><tspan class="p">,</tspan><tspan class="k">"ok"</tspan><tspan class="p">:</tspan><tspan class="n">true</tspan><tspan class="p">,</tspan><tspan class="k">"tags"</tspan><tspan class="p">:</tspan><tspan class="d">[</tspan><tspan class="s">"x"</tspan><tspan class="p">,</tspan><tspan class="s">"y"</tspan><tspan class="d">]&#125;</tspan></text>
+
+    <rect x="34" y="228" width="150" height="34" rx="17" fill="#78350F"/>
+    <text x="109" y="250" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#FCD34D">✓ REPAIRED</text>
+
+    <circle cx="392" cy="410" r="3.5" fill="#818CF8"/>
+  </g>
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@devnexus/json-formatter — vanilla</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+      textarea { width: 100%; height: 16rem; font-family: monospace; }
+      pre { background: #f5f5f5; padding: 1rem; overflow: auto; }
+      .error { color: crimson; }
+    </style>
+  </head>
+  <body>
+    <h1>JSON Formatter</h1>
+    <div class="grid">
+      <textarea id="in">{ "b": 1, "a": [2,3] }</textarea>
+      <div id="out"></div>
+    </div>
+
+    <!-- Loaded from a CDN as an ES module; or bundle it with your tooling. -->
+    <script type="module">
+      import { format, safeParse } from 'https://esm.sh/@devnexus/json-formatter';
+
+      const input = document.getElementById('in');
+      const out = document.getElementById('out');
+
+      function render() {
+        const r = safeParse(input.value);
+        if (r.ok) {
+          out.innerHTML = '<pre></pre>';
+          out.querySelector('pre').textContent = format(r.value, { indent: 2, sortKeys: true });
+        } else {
+          out.innerHTML = '<div class="error"><strong></strong><pre></pre><em></em></div>';
+          out.querySelector('strong').textContent = `${r.error.code} at ${r.error.line}:${r.error.column}`;
+          out.querySelector('pre').textContent = r.error.codeFrame ?? '';
+          out.querySelector('em').textContent = r.error.suggestion ?? '';
+        }
+      }
+      input.addEventListener('input', render);
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,51 @@
+<svg width="880" height="380" viewBox="0 0 880 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustrative UI: formatting and stats output">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; }
+    .k { fill: #7DD3FC; } .s { fill: #86EFAC; } .n { fill: #FCA5A5; } .p { fill: #E2E8F0; } .d { fill: #64748B; }
+    .lbl { font-family: ui-sans-serif, system-ui, sans-serif; font-size: 12px; fill: #94A3B8; font-weight: 600; }
+  </style>
+  <rect width="880" height="380" rx="14" fill="#0F172A"/>
+  <!-- window chrome -->
+  <rect width="880" height="40" rx="14" fill="#1E293B"/>
+  <rect y="26" width="880" height="14" fill="#1E293B"/>
+  <circle cx="24" cy="20" r="6" fill="#F87171"/>
+  <circle cx="44" cy="20" r="6" fill="#FBBF24"/>
+  <circle cx="64" cy="20" r="6" fill="#34D399"/>
+  <text x="440" y="25" text-anchor="middle" class="lbl">format(input, &#123; indent: 2, sortKeys: true &#125;)</text>
+
+  <!-- divider -->
+  <line x1="440" y1="52" x2="440" y2="340" stroke="#1E293B" stroke-width="2"/>
+
+  <!-- INPUT pane -->
+  <text x="24" y="72" class="lbl">INPUT</text>
+  <g class="mono">
+    <text x="24" y="104"><tspan class="d">{</tspan><tspan class="k"> "b"</tspan><tspan class="p">:</tspan><tspan class="n">1</tspan><tspan class="p">,</tspan><tspan class="k"> "a"</tspan><tspan class="p">:</tspan><tspan class="d">[</tspan><tspan class="n">2</tspan><tspan class="p">,</tspan><tspan class="n">3</tspan><tspan class="d">]</tspan><tspan class="p">,</tspan></text>
+    <text x="24" y="126"><tspan class="k"> "id"</tspan><tspan class="p">:</tspan><tspan class="s"> "42"</tspan><tspan class="p">,</tspan><tspan class="k"> "ok"</tspan><tspan class="p">:</tspan><tspan class="n">true</tspan><tspan class="d">}</tspan></text>
+  </g>
+
+  <!-- OUTPUT pane -->
+  <text x="464" y="72" class="lbl">OUTPUT</text>
+  <g class="mono">
+    <text x="464" y="104"><tspan class="d">{</tspan></text>
+    <text x="464" y="126"><tspan class="k">  "a"</tspan><tspan class="p">: </tspan><tspan class="d">[</tspan></text>
+    <text x="464" y="148"><tspan class="n">    2</tspan><tspan class="p">,</tspan></text>
+    <text x="464" y="170"><tspan class="n">    3</tspan></text>
+    <text x="464" y="192"><tspan class="d">  ],</tspan></text>
+    <text x="464" y="214"><tspan class="k">  "b"</tspan><tspan class="p">: </tspan><tspan class="n">1</tspan><tspan class="p">,</tspan></text>
+    <text x="464" y="236"><tspan class="k">  "id"</tspan><tspan class="p">: </tspan><tspan class="s">"42"</tspan><tspan class="p">,</tspan></text>
+    <text x="464" y="258"><tspan class="k">  "ok"</tspan><tspan class="p">: </tspan><tspan class="n">true</tspan></text>
+    <text x="464" y="280"><tspan class="d">}</tspan></text>
+  </g>
+
+  <!-- stats footer -->
+  <rect x="16" y="316" width="848" height="48" rx="10" fill="#1E293B"/>
+  <text x="32" y="345" class="lbl">stats()</text>
+  <g font-family="ui-monospace, monospace" font-size="13" fill="#CBD5E1">
+    <text x="96" y="345">7 nodes</text>
+    <text x="180" y="345">· depth 2</text>
+    <text x="272" y="345">· 4 keys</text>
+    <text x="356" y="345">· 44 B</text>
+  </g>
+  <rect x="720" y="326" width="128" height="28" rx="14" fill="#065F46"/>
+  <text x="784" y="345" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#6EE7B7">✓ VALID JSON</text>
+</svg>
